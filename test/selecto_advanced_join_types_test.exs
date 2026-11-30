@@ -64,7 +64,7 @@ defmodule SelectoAdvancedJoinTypesTest do
           fields: %{full_name: %{type: :string}}
         })
 
-      assert_raise Selecto.DomainValidator.ValidationError,
+      assert_raise Selecto.Error,
                    ~r/materialized_path hierarchies were removed.*recursive query member/,
                    fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
@@ -82,7 +82,7 @@ defmodule SelectoAdvancedJoinTypesTest do
           fields: %{full_name: %{type: :string}}
         })
 
-      assert_raise Selecto.DomainValidator.ValidationError,
+      assert_raise Selecto.Error,
                    ~r/closure_table hierarchies were removed.*recursive query member/,
                    fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
@@ -151,7 +151,7 @@ defmodule SelectoAdvancedJoinTypesTest do
           fields: %{name: %{type: :string}}
         })
 
-      assert_raise Selecto.DomainValidator.ValidationError,
+      assert_raise Selecto.Error,
                    ~r/normalization_joins were removed.*nested joins/,
                    fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
