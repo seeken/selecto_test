@@ -112,7 +112,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_db_postgresql_postgis,
        github: "seeken/selecto_db_postgresql_postgis",
-       ref: "d1c29e7945a52ecf75efa81825b51918ac6e729e",
+       ref: "93a7ae1d287204ee239f524610b421c645bf274d",
        override: true}
     end
   end
@@ -145,7 +145,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_mix,
        github: "seeken/selecto_mix",
-       ref: "8a56b18ebbefbe852946d0df08e8db79a3cf3ac8",
+       ref: "74214a1ca45ddce539e2e80535c00cf7eff27ae2",
        only: [:dev, :test]}
     end
   end
