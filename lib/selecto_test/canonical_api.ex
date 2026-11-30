@@ -65,7 +65,7 @@ defmodule SelectoTest.CanonicalApi do
 
       entry = Enum.find(entries, fn {_id, host, _domain} -> owns?(host, path) end) ->
         {_id, host, domain} = entry
-        source = fn -> Selecto.configure(domain, SelectoTest.Repo) end
+        source = fn -> Selecto.configure!(domain, SelectoTest.Repo) end
         options = ExplorerPublication.detail_options() ++ [max_limit: @max_limit]
 
         CanonicalHost.request(

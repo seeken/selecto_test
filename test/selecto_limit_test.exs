@@ -4,7 +4,7 @@ defmodule SelectoLimitTest do
   describe "limit and offset functionality" do
     test "adds LIMIT clause to query" do
       domain = get_test_domain()
-      selecto = Selecto.configure(domain, [], validate: false)
+      selecto = Selecto.configure!(domain, [], validate: false)
 
       result =
         selecto
@@ -18,7 +18,7 @@ defmodule SelectoLimitTest do
 
     test "adds OFFSET clause to query" do
       domain = get_test_domain()
-      selecto = Selecto.configure(domain, [], validate: false)
+      selecto = Selecto.configure!(domain, [], validate: false)
 
       result =
         selecto
@@ -32,7 +32,7 @@ defmodule SelectoLimitTest do
 
     test "adds both LIMIT and OFFSET for pagination" do
       domain = get_test_domain()
-      selecto = Selecto.configure(domain, [], validate: false)
+      selecto = Selecto.configure!(domain, [], validate: false)
 
       result =
         selecto
@@ -48,7 +48,7 @@ defmodule SelectoLimitTest do
 
     test "LIMIT and OFFSET work with ORDER BY" do
       domain = get_test_domain()
-      selecto = Selecto.configure(domain, [], validate: false)
+      selecto = Selecto.configure!(domain, [], validate: false)
 
       result =
         selecto
@@ -72,7 +72,7 @@ defmodule SelectoLimitTest do
 
     test "LIMIT and OFFSET work with WHERE and GROUP BY" do
       domain = get_test_domain()
-      selecto = Selecto.configure(domain, [], validate: false)
+      selecto = Selecto.configure!(domain, [], validate: false)
 
       result =
         selecto

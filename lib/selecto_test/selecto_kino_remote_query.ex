@@ -10,7 +10,7 @@ defmodule SelectoTest.SelectoKino.RemoteQuery do
       domain_config = get_domain_config(domain_name)
 
       # Build Selecto query with advanced parameters
-      selecto = Selecto.configure(domain_config, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain_config, SelectoTest.Repo)
 
       # Apply selected columns
       selecto =

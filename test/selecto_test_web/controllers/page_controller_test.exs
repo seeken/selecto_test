@@ -17,7 +17,7 @@ defmodule SelectoTestWeb.PageControllerTest do
     # Start a Postgrex connection process for Selecto to use
     {:ok, db_conn} = Postgrex.start_link(postgrex_opts)
 
-    selecto = Selecto.configure(domain, db_conn)
+    selecto = Selecto.configure!(domain, db_conn)
     {:ok, domain: domain, selecto: selecto}
   end
 end

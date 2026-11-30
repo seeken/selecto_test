@@ -7,7 +7,7 @@ defmodule SelectoTest.QueryFixture do
     adapter = Keyword.get(opts, :adapter, @adapter)
     runtime = Selecto.Runtime.Context.new(adapter, :compile_only, %{purpose: :sql_generation})
 
-    Selecto.configure(
+    Selecto.configure!(
       domain,
       runtime,
       opts

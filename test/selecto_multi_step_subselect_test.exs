@@ -231,7 +231,7 @@ defmodule SelectoMultiStepSubselectTest do
   def create_test_selecto do
     domain = ecommerce_domain()
     postgrex_opts = [hostname: "localhost", username: "test"]
-    Selecto.configure(domain, postgrex_opts, validate: false)
+    Selecto.configure!(domain, postgrex_opts, validate: false)
   end
 
   # Pagila customers and the films and categories of their rentals. A
@@ -382,7 +382,7 @@ defmodule SelectoMultiStepSubselectTest do
   end
 
   def create_rentals_selecto do
-    Selecto.configure(rentals_domain(), SelectoTest.Repo)
+    Selecto.configure!(rentals_domain(), SelectoTest.Repo)
   end
 
   defp rows!(query) do

@@ -61,8 +61,8 @@ defmodule SelectoEdgeCasesTest do
       schemas: %{}
     }
 
-    actor_selecto = Selecto.configure(actor_domain, db_conn)
-    film_selecto = Selecto.configure(film_domain, db_conn)
+    actor_selecto = Selecto.configure!(actor_domain, db_conn)
+    film_selecto = Selecto.configure!(film_domain, db_conn)
 
     {:ok, actor_selecto: actor_selecto, film_selecto: film_selecto}
   end

@@ -29,7 +29,7 @@ defmodule SelectoBasicIntegrationTest do
       schemas: %{}
     }
 
-    selecto = Selecto.configure(domain, SelectoTest.Repo)
+    selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
     {:ok, selecto: selecto, test_data: test_data}
   end
@@ -268,7 +268,7 @@ defmodule SelectoBasicIntegrationTest do
         schemas: %{}
       }
 
-      film_selecto = Selecto.configure(domain, selecto.runtime)
+      film_selecto = Selecto.configure!(domain, selecto.runtime)
       {:ok, film_selecto: film_selecto}
     end
 

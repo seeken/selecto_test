@@ -15,7 +15,7 @@ defmodule SelectoTestWeb.PagilaLive do
           {SelectoTest.PagilaDomainFilms.domain(), "Pagila Films"}
       end
 
-    selecto = Selecto.configure(domain, SelectoTest.Repo)
+    selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
     {:ok, assign(socket, selecto: selecto, page_title: title, params: params)}
   end

@@ -404,12 +404,12 @@ defmodule SelectoSubselectDatabaseTest do
   # Helper functions
   defp create_selecto do
     SelectoTest.PagilaDomain.actors_domain()
-    |> Selecto.configure(SelectoTest.Repo, validate: false)
+    |> Selecto.configure!(SelectoTest.Repo, validate: false)
   end
 
   defp create_film_selecto do
     SelectoTest.PagilaDomainFilms.films_domain()
-    |> Selecto.configure(SelectoTest.Repo, validate: false)
+    |> Selecto.configure!(SelectoTest.Repo, validate: false)
   end
 
   # defp get_postgrex_opts do

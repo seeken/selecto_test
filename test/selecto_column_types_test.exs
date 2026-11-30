@@ -102,7 +102,7 @@ defmodule SelectoColumnTypesTest do
       schemas: %{}
     }
 
-    selecto = Selecto.configure(domain, SelectoTest.Repo)
+    selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
     {:ok, selecto: selecto, film1: film1, film2: film2, film3: film3}
   end

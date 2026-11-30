@@ -282,7 +282,7 @@ defmodule SelectoRetargetSubselectCombinedTest do
     |> configure()
   end
 
-  defp configure(domain), do: Selecto.configure(domain, SelectoTest.Repo, validate: false)
+  defp configure(domain), do: Selecto.configure!(domain, SelectoTest.Repo, validate: false)
 
   defp rows!(query) do
     case Selecto.execute(query) do

@@ -29,7 +29,7 @@ defmodule SelectoComplexFiltersTest do
       schemas: %{}
     }
 
-    selecto = Selecto.configure(domain, SelectoTest.Repo)
+    selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
     # Also set up a film domain for cross-table testing
     film_domain = %{
@@ -70,7 +70,7 @@ defmodule SelectoComplexFiltersTest do
       schemas: %{}
     }
 
-    film_selecto = Selecto.configure(film_domain, SelectoTest.Repo)
+    film_selecto = Selecto.configure!(film_domain, SelectoTest.Repo)
 
     {:ok, selecto: selecto, film_selecto: film_selecto}
   end
@@ -512,7 +512,7 @@ defmodule SelectoComplexFiltersTest do
         }
       }
 
-      fulltext_selecto = Selecto.configure(domain, SelectoTest.Repo)
+      fulltext_selecto = Selecto.configure!(domain, SelectoTest.Repo)
       {:ok, fulltext_selecto: fulltext_selecto}
     end
 

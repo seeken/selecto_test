@@ -22,7 +22,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       {sql, params} =
         domain
-        |> Selecto.configure(SelectoTest.Repo)
+        |> Selecto.configure!(SelectoTest.Repo)
         |> Selecto.select([
           "full_name",
           "manager_tree.full_name",
@@ -66,7 +66,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       assert_raise Selecto.DomainValidator.ValidationError,
                    ~r/materialized_path hierarchies were removed.*recursive query member/,
-                   fn -> Selecto.configure(domain, SelectoTest.Repo) end
+                   fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
 
     test "closure table hierarchies were removed and refuse at configure" do
@@ -84,7 +84,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       assert_raise Selecto.DomainValidator.ValidationError,
                    ~r/closure_table hierarchies were removed.*recursive query member/,
-                   fn -> Selecto.configure(domain, SelectoTest.Repo) end
+                   fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
   end
 
@@ -100,7 +100,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       {sql, params} =
         domain
-        |> Selecto.configure(SelectoTest.Repo)
+        |> Selecto.configure!(SelectoTest.Repo)
         |> Selecto.select(["order_id", "customer.name", "total"])
         |> Selecto.limit(5)
         |> Selecto.to_sql()
@@ -128,7 +128,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       to_sql = fn domain ->
         domain
-        |> Selecto.configure(SelectoTest.Repo)
+        |> Selecto.configure!(SelectoTest.Repo)
         |> Selecto.select(["order_id", "customer.name", "total"])
         |> Selecto.limit(5)
         |> Selecto.to_sql()
@@ -153,7 +153,7 @@ defmodule SelectoAdvancedJoinTypesTest do
 
       assert_raise Selecto.DomainValidator.ValidationError,
                    ~r/normalization_joins were removed.*nested joins/,
-                   fn -> Selecto.configure(domain, SelectoTest.Repo) end
+                   fn -> Selecto.configure!(domain, SelectoTest.Repo) end
     end
   end
 

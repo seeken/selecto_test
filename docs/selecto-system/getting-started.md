@@ -4,7 +4,7 @@ Configure Selecto in the host LiveView and render the self-contained Explorer:
 
 ```elixir
 def mount(params, _session, socket) do
-  selecto = Selecto.configure(MyApp.CatalogDomain.domain(), MyApp.Repo)
+  selecto = Selecto.configure!(MyApp.CatalogDomain.domain(), MyApp.Repo)
   {:ok, assign(socket, selecto: selecto, params: params)}
 end
 ```

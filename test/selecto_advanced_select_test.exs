@@ -57,7 +57,7 @@ defmodule SelectoAdvancedSelectTest do
       schemas: %{}
     }
 
-    selecto = Selecto.configure(domain, db_conn)
+    selecto = Selecto.configure!(domain, db_conn)
 
     {:ok, selecto: selecto}
   end

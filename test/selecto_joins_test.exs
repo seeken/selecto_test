@@ -55,7 +55,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       # Use actual test data IDs for actors 1, 2, 3 (Alice, John, Jane)
       actor_ids = [
@@ -152,7 +152,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -232,7 +232,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       # Use actual test film IDs
       film_ids = [
@@ -303,7 +303,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -423,7 +423,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -550,7 +550,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       # Use actual test data IDs for actors 1, 2, 3 (Alice, John, Jane)
       actor_ids = [
@@ -668,7 +668,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -794,7 +794,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -880,7 +880,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       # Use Bob (actor4) who has no films, and Alice who has films to test LEFT JOIN behavior
       actor_ids = [
@@ -954,7 +954,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto
@@ -1044,7 +1044,7 @@ defmodule SelectoJoinsTest do
         }
       }
 
-      selecto = Selecto.configure(domain, SelectoTest.Repo)
+      selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
       result =
         selecto

@@ -131,7 +131,7 @@ defmodule SelectoRetargetSubselectSimpleTest do
   end
 
   def create_pagila_selecto do
-    Selecto.configure(pagila_domain(), SelectoTest.Repo)
+    Selecto.configure!(pagila_domain(), SelectoTest.Repo)
   end
 
   defp rows!(query) do

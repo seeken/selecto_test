@@ -449,7 +449,7 @@ defmodule SelectoRetargetDatabaseTest do
 
   defp films, do: configure(SelectoTest.PagilaDomainFilms.films_domain())
 
-  defp configure(domain), do: Selecto.configure(domain, SelectoTest.Repo, validate: false)
+  defp configure(domain), do: Selecto.configure!(domain, SelectoTest.Repo, validate: false)
 
   defp rows!(query) do
     case Selecto.execute(query) do

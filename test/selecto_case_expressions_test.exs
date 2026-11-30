@@ -57,7 +57,7 @@ defmodule SelectoCaseExpressionsTest do
       schemas: %{}
     }
 
-    selecto = Selecto.configure(domain, db_conn)
+    selecto = Selecto.configure!(domain, db_conn)
 
     {:ok, selecto: selecto, db_conn: db_conn}
   end
