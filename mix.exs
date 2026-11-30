@@ -145,7 +145,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_mix,
        github: "seeken/selecto_mix",
-       ref: "b52d5a56c4e90d837f12e6574b50a9f6943e3155",
+       ref: "38a62476232b9abe67581f78b48ebf427629f239",
        only: [:dev, :test]}
     end
   end

@@ -63,7 +63,7 @@
   "selecto": {:git, "https://github.com/seeken/selecto.git", "535c2d16f8bfc447e12cb33f5aae7e95891d2722", [ref: "535c2d16f8bfc447e12cb33f5aae7e95891d2722"]},
   "selecto_api": {:git, "https://github.com/seeken/selecto_api.git", "8e3b6de6b7125e6ec6fc6f262e5b3fa20e4f2eb4", [ref: "8e3b6de6b7125e6ec6fc6f262e5b3fa20e4f2eb4"]},
   "selecto_db_postgresql": {:git, "https://github.com/seeken/selecto_db_postgresql.git", "f3b945976a284d4167f25de625b50f6fb0893063", [ref: "f3b945976a284d4167f25de625b50f6fb0893063"]},
-  "selecto_mix": {:git, "https://github.com/seeken/selecto_mix.git", "b52d5a56c4e90d837f12e6574b50a9f6943e3155", [ref: "b52d5a56c4e90d837f12e6574b50a9f6943e3155"]},
+  "selecto_mix": {:git, "https://github.com/seeken/selecto_mix.git", "38a62476232b9abe67581f78b48ebf427629f239", [ref: "38a62476232b9abe67581f78b48ebf427629f239"]},
   "selecto_views": {:git, "https://github.com/seeken/selecto_views.git", "4edd41bcebc676d1845add158f83499c16a2524a", [ref: "4edd41bcebc676d1845add158f83499c16a2524a"]},
   "sourceror": {:hex, :sourceror, "1.12.0", "da354c5f35aad3cc1132f5d5b0d8437d865e2661c263260480bab51b5eedb437", [:mix], [], "hexpm", "755703683bd014ebcd5de9acc24b68fb874a660a568d1d63f8f98cd8a6ef9cd0"},
   "spitfire": {:hex, :spitfire, "0.3.10", "19aea9914132456515e8f7d592f63ab9f3130876b0252e834d2390bdd8becb24", [:mix], [], "hexpm", "6a6a5f77eb4165249c76199cd2d01fb595bac9207aed3de551918ac1c2bc9267"},
