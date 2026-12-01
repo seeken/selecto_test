@@ -127,14 +127,14 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_views,
        github: "seeken/selecto_views",
-       ref: "4b0b7ce2994851338e8028b3e87a6d914ae02857",
+       ref: "d029f331481a73f68a66b39956e0881618f8b456",
        override: true}
     end
   end
 
   defp selecto_api_dep do
     ecosystem_dep(:selecto_api, "selecto_api",
-      ref: "5a13f09ac92ef92f67a4e3cb9dac886453d1643d",
+      ref: "376a44838b49a02a3f075e30c99d6348b126ccec",
       override: true
     )
   end
@@ -145,7 +145,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_mix,
        github: "seeken/selecto_mix",
-       ref: "ba0b2c45b1141340a34c48231ed7aad001dbb861",
+       ref: "19e17cb4ef25b96bce9eb1da4ff2f08c52cabe0a",
        only: [:dev, :test]}
     end
   end
