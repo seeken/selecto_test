@@ -5,11 +5,13 @@
     selecto={@selecto}
     params={@params}
     options={[
+      id: @explorer_id,
       title: @page_title,
       default_limit: 25,
       max_limit: 100,
       show_sql: true,
       query_params: true,
+      saved_queries: SelectoTest.ExplorerSavedQueries,
       stylesheet_href: "/selecto-views/selecto-views.css"
     ]}
   />

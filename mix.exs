@@ -127,7 +127,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_views,
        github: "seeken/selecto_views",
-       ref: "03008eb20c393417282840ab5444c2b71e65c0b6",
+       ref: "6175f485c981da2fbc3ebf3979dd7093e00a11f5",
        override: true}
     end
   end

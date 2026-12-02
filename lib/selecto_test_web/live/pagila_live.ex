@@ -17,6 +17,12 @@ defmodule SelectoTestWeb.PagilaLive do
 
     selecto = Selecto.configure!(domain, SelectoTest.Repo)
 
-    {:ok, assign(socket, selecto: selecto, page_title: title, params: params)}
+    {:ok,
+     assign(socket,
+       selecto: selecto,
+       page_title: title,
+       explorer_id: "pagila-#{socket.assigns.live_action}",
+       params: params
+     )}
   end
 end

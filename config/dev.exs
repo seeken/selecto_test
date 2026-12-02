@@ -26,6 +26,13 @@ config :selecto_test, SelectoTest.Repo,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
 
+# DATABASE_URL, when set and non-empty, points the dev repo at another
+# server (for example a RAM PostgreSQL for demos and screenshots).
+case System.get_env("DATABASE_URL") do
+  url when is_binary(url) and url != "" -> config :selecto_test, SelectoTest.Repo, url: url
+  _ -> :ok
+end
+
 # For development, we disable any cache and enable
 #
 # The watchers configuration can be used to run external
