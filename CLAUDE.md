@@ -115,7 +115,6 @@ This is a Phoenix LiveView application that serves as a test/development environ
 - `selecto` - Core query builder library with advanced SQL generation, joins, CTEs, and OLAP functions
 - `selecto_db_postgresql_postgis` - PostGIS extension package for spatial domain metadata, overlay DSL, and map view integration
 - `selecto_views` - Self-contained Phoenix LiveView Explorer for interactive data visualization
-- `selecto_dome` (v0.1.0) - Data manipulation interface for Selecto query results
 - `selecto_mix` (v0.1.0) - Mix tasks and generators for Selecto domain configuration
 - `selecto_kino` - Livebook integration for interactive querying
 
@@ -124,7 +123,6 @@ When making changes, you may need to modify code across multiple projects to mai
 ### Key Dependencies
 - **Selecto**: Advanced query builder with comprehensive join support, CTEs, hierarchical queries, and OLAP functions
 - **SelectoViews**: Self-contained detail, aggregate, and graph Explorer with drill-down navigation
-- **SelectoDome** (v0.1.0): Data manipulation and change tracking interface
 - **SelectoMix**: Code generation tools for domains and schemas
 - **Phoenix LiveView**: Powers the reactive UI components (v1.1+)
 - **Ecto**: Database operations with PostgreSQL (v3.12+)
@@ -180,7 +178,6 @@ When making changes, you may need to modify code across multiple projects to mai
 ### Testing Infrastructure
 - **Comprehensive Test Suite**: 30+ test files covering core functionality, integrations, and edge cases
 - **Selecto Core Tests**: Query building, filtering, joins, CTEs, and OLAP functions
-- **Dome Integration**: Database operations and change tracking
 - **Test Support**: Custom test cases, helpers, and database connection utilities
 - **Performance Testing**: Benchmarking and memory profiling capabilities
 

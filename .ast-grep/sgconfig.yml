@@ -25,7 +25,6 @@ paths:
     - lib
     - vendor/selecto
     - vendor/selecto_components
-    - vendor/selecto_dome
     - vendor/selecto_mix
     - assets/js
     - test
