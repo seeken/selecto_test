@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Find eligible builder and runner images on Docker Hub. We use Ubuntu/Debian instead of
 # Alpine to avoid DNS resolution issues in production.
 #
@@ -55,8 +56,18 @@ RUN mkdir config
 # to be re-compiled.
 COPY config/config.exs config/${MIX_ENV}.exs config/
 
-# Get all dependencies
-RUN mix deps.get --only $MIX_ENV
+# Get all dependencies. selecto_api and selecto_views are private GitHub
+# repos, so pass a read-only token as a build secret:
+#   fly deploy --build-secret GITHUB_TOKEN=<token>
+# The token is only exposed to this RUN step (as one-off git config in the
+# environment) and is never written to a layer or the final image.
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+    if [ -s /run/secrets/GITHUB_TOKEN ]; then \
+      export GIT_CONFIG_COUNT=1 \
+        GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/GITHUB_TOKEN)@github.com/.insteadOf" \
+        GIT_CONFIG_VALUE_0="https://github.com/"; \
+    fi; \
+    mix deps.get --only $MIX_ENV
 
 COPY priv priv
 
@@ -98,6 +109,9 @@ ENV MIX_ENV="prod"
 
 # Only copy the final release from the build stage
 COPY --from=builder --chown=nobody:root /app/_build/${MIX_ENV}/rel/selecto_test ./
+
+# DocsLive reads these Markdown files relative to the working directory
+COPY --chown=nobody:root docs/selecto-system ./docs/selecto-system
 
 RUN apt-get update -y && apt-get install -y postgresql-client \
   && apt-get clean && rm -f /var/lib/apt/lists/*_*

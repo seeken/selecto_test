@@ -2,9 +2,7 @@ defmodule SelectoTestWeb.DocsLive do
   use SelectoTestWeb, :live_view
 
   def mount(%{"path" => path}, _session, socket) do
-    doc_path = Path.join(["docs/selecto-system", path])
-
-    case read_documentation(doc_path) do
+    case read_documentation(path) do
       {:ok, content, title} ->
         socket =
           socket
@@ -273,10 +271,19 @@ defmodule SelectoTestWeb.DocsLive do
     """
   end
 
-  defp read_documentation(doc_path) do
-    # Use project root instead of compiled app directory
-    project_root = File.cwd!()
-    full_path = Path.join([project_root, doc_path])
+  @docs_dir "docs/selecto-system"
+
+  # Only serve files under docs/selecto-system: the requested segments must
+  # stay inside that directory, so ".." can never climb out of it.
+  defp read_documentation(path_segments) do
+    case Path.safe_relative(Path.join(path_segments)) do
+      {:ok, relative} -> read_safe_documentation(relative)
+      :error -> {:error, "File not found"}
+    end
+  end
+
+  defp read_safe_documentation(relative) do
+    full_path = Path.join([docs_root(), @docs_dir, relative])
 
     # Try with .md extension if not already present
     file_path =
@@ -292,10 +299,19 @@ defmodule SelectoTestWeb.DocsLive do
         {:ok, content, title}
 
       {:error, :enoent} ->
-        {:error, "File not found: #{file_path}"}
+        {:error, "File not found"}
 
-      {:error, reason} ->
-        {:error, "Could not read file: #{inspect(reason)}"}
+      {:error, _reason} ->
+        {:error, "Could not read file"}
+    end
+  end
+
+  # A release's bin/server changes into bin/, so prefer the release root
+  # (where the Dockerfile copies the docs) over the working directory.
+  defp docs_root do
+    case System.get_env("RELEASE_ROOT") do
+      root when is_binary(root) and root != "" -> root
+      _ -> File.cwd!()
     end
   end
 
