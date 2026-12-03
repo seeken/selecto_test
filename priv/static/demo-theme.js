@@ -29,6 +29,7 @@
     scheme = preference === "system" ? (media.matches ? "dark" : "light") : preference;
     root.setAttribute("data-sc-color-scheme", scheme);
     root.setAttribute("data-selecto-color-scheme", scheme);
+    root.setAttribute("data-sac-color-scheme", scheme);
     root.setAttribute("data-theme", scheme);
     root.classList.toggle("dark", scheme === "dark");
     syncScopes();

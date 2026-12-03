@@ -28,6 +28,11 @@ defmodule SelectoTestWeb.Router do
     live("/pagila_films", PagilaLive, :films)
     live("/pagila/film/:film_id", PagilaFilmLive, :index)
 
+    # The shared Selecto API Console over the canonical API below. A plain
+    # controller page: the console builds its own DOM on a full page load.
+    get("/api-console", ApiConsoleController, :index)
+    get("/api-console/:domain", ApiConsoleController, :show)
+
     # Selecto Documentation
     live("/docs/selecto-system/*path", DocsLive)
   end

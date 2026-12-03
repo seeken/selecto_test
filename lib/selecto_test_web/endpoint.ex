@@ -32,6 +32,14 @@ defmodule SelectoTestWeb.Endpoint do
     gzip: false,
     only: ~w(selecto-views.css)
 
+  # The shared Selecto API Console ships verified browser assets in
+  # selecto_views; serve them from the pinned dependency, like the Explorer CSS.
+  plug Plug.Static,
+    at: "/selecto-api-console",
+    from: {:selecto_views, "priv/static/selecto-api-console"},
+    gzip: false,
+    only: ~w(selecto-api-console.css selecto-api-console.js manifest.json LICENSE)
+
   if Code.ensure_loaded?(Tidewave) do
     plug Tidewave
   end
