@@ -122,14 +122,10 @@ defmodule SelectoTest.MixProject do
   end
 
   defp selecto_views_dep do
-    if use_local_ecosystem?() do
-      {:selecto_views, path: "../selecto_views", override: true}
-    else
-      {:selecto_views,
-       github: "seeken/selecto_views",
-       ref: "f5fdbfa5c7ad73438bf459a38668620c735cb47a",
-       override: true}
-    end
+    ecosystem_dep(:selecto_views, "selecto_views",
+      ref: "f5fdbfa5c7ad73438bf459a38668620c735cb47a",
+      override: true
+    )
   end
 
   defp selecto_api_dep do

@@ -41,6 +41,7 @@ npm-debug.log
 /assets/node_modules/
 
 /vendor/*
+!/vendor/README.md
 
 .vscode
 .elixir_ls

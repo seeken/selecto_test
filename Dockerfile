@@ -1,4 +1,3 @@
-# syntax=docker/dockerfile:1
 # Find eligible builder and runner images on Docker Hub. We use Ubuntu/Debian instead of
 # Alpine to avoid DNS resolution issues in production.
 #
@@ -56,18 +55,18 @@ RUN mkdir config
 # to be re-compiled.
 COPY config/config.exs config/${MIX_ENV}.exs config/
 
-# Get all dependencies. selecto_api and selecto_views are private GitHub
-# repos, so pass a read-only token as a build secret:
-#   fly deploy --build-secret GITHUB_TOKEN=<token>
-# The token is only exposed to this RUN step (as one-off git config in the
-# environment) and is never written to a layer or the final image.
-RUN --mount=type=secret,id=GITHUB_TOKEN \
-    if [ -s /run/secrets/GITHUB_TOKEN ]; then \
-      export GIT_CONFIG_COUNT=1 \
-        GIT_CONFIG_KEY_0="url.https://x-access-token:$(cat /run/secrets/GITHUB_TOKEN)@github.com/.insteadOf" \
-        GIT_CONFIG_VALUE_0="https://github.com/"; \
-    fi; \
-    mix deps.get --only $MIX_ENV
+# selecto_api and selecto_views are private GitHub repos, so the builder cannot
+# fetch them. Run scripts/vendor_private_deps.sh before `fly deploy`: it copies
+# their pinned commits (from mix.lock) into vendor/, and the build uses those
+# copies as path dependencies.
+COPY vendor vendor
+RUN test -f vendor/selecto_api/mix.exs && test -f vendor/selecto_views/mix.exs || \
+    (echo "vendor/ is missing selecto_api or selecto_views: run scripts/vendor_private_deps.sh before fly deploy" >&2; exit 1)
+ENV SELECTO_LIVE_SELECTO_API=/app/vendor/selecto_api \
+    SELECTO_LIVE_SELECTO_VIEWS=/app/vendor/selecto_views
+
+# Get all dependencies
+RUN mix deps.get --only $MIX_ENV
 
 COPY priv priv
 
