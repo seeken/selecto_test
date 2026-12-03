@@ -107,6 +107,36 @@ defmodule SelectoTestWeb.SelectoCanonicalControllerTest do
              expected
   end
 
+  # The public demo publishes reads only: no write or action handler is wired,
+  # so governed writes and actions are refused and change nothing.
+  test "writes and actions are refused on every domain", %{conn: conn} do
+    actors = fn -> PagilaData.rows!("select count(*) from actor") end
+    before = actors.()
+
+    for id <- ~w(actors films) do
+      {200, manifest} = get_json(conn, "#{@base}/#{id}")
+
+      {501, write} =
+        post_json(conn, "#{@base}/#{id}/write", %{
+          "format" => "selecto.remote-write",
+          "format_version" => 1,
+          "domain" => %{"fingerprint" => manifest["domain"]["fingerprint"]},
+          "write" => %{
+            "operation" => "insert",
+            "assignments" => %{"first_name" => "WRITE", "last_name" => "PROBE"}
+          }
+        })
+
+      assert write["ok"] == false
+      assert write["error"]["code"] == "operation_not_implemented"
+
+      {501, action} = post_json(conn, "#{@base}/#{id}/actions/anything", %{})
+      assert action["error"]["code"] == "operation_not_implemented"
+    end
+
+    assert actors.() == before
+  end
+
   test "refusals keep the canonical error envelope", %{conn: conn} do
     {200, manifest} = get_json(conn, @base <> "/actors")
 
