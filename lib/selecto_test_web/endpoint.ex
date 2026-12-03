@@ -21,7 +21,10 @@ defmodule SelectoTestWeb.Endpoint do
     at: "/",
     from: :selecto_test,
     gzip: false,
-    only: SelectoTestWeb.static_paths()
+    only: SelectoTestWeb.static_paths(),
+    # mix phx.digest renames root files (demo-theme-<hash>.css), and ~p links
+    # point at those digested names in production, so allow them by prefix too.
+    only_matching: ~w(favicon robots demo-theme)
 
   plug Plug.Static,
     at: "/selecto-views",
