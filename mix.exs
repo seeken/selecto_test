@@ -86,7 +86,7 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_dep do
     ecosystem_dep(:selecto, "selecto",
-      ref: "02f0ef3a0f2c6a0b061dfb6aa02bff297df214cf",
+      ref: "6f7916d0220bb94474494454ee34d22f295de88c",
       override: true
     )
   end
@@ -123,14 +123,14 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_views_dep do
     ecosystem_dep(:selecto_views, "selecto_views",
-      ref: "0b7831bb72ca9fce0d69ffc7058a5e797f072431",
+      ref: "dcee2de18d885c113645461399fcf8af9d4d0fda",
       override: true
     )
   end
 
   defp selecto_api_dep do
     ecosystem_dep(:selecto_api, "selecto_api",
-      ref: "929eb32b2bdae2f360d3544d22d1f81cb88abbd3",
+      ref: "5baee459112551811ca1225c5764ef6812b7eca1",
       override: true
     )
   end
