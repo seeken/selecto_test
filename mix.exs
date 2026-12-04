@@ -123,7 +123,7 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_views_dep do
     ecosystem_dep(:selecto_views, "selecto_views",
-      ref: "8981a893632253b5b506315dd5ead793ded7ffb0",
+      ref: "0b7831bb72ca9fce0d69ffc7058a5e797f072431",
       override: true
     )
   end
