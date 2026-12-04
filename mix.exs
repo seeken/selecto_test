@@ -86,14 +86,14 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_dep do
     ecosystem_dep(:selecto, "selecto",
-      ref: "6c2383e5853a031c3c1b66edacb96a402fdca183",
+      ref: "02f0ef3a0f2c6a0b061dfb6aa02bff297df214cf",
       override: true
     )
   end
 
   defp selecto_db_postgresql_dep do
     ecosystem_dep(:selecto_db_postgresql, "selecto_db_postgresql",
-      ref: "3310324015fc6d112b547d49d0eba5dd2f4d5341",
+      ref: "8314173c2e7e1ee6a85afd826748adbde20ea9c7",
       override: true
     )
   end
@@ -112,7 +112,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_db_postgresql_postgis,
        github: "seeken/selecto_db_postgresql_postgis",
-       ref: "e16d4d4d88c7a6d20ac719b666287cd8756190eb",
+       ref: "eb219cc449f8549cb399b07a3c40f821c34b2ff3",
        override: true}
     end
   end
@@ -123,14 +123,14 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_views_dep do
     ecosystem_dep(:selecto_views, "selecto_views",
-      ref: "c88c6c3b0152f08e7fbba7939da3c1cf436561a4",
+      ref: "8981a893632253b5b506315dd5ead793ded7ffb0",
       override: true
     )
   end
 
   defp selecto_api_dep do
     ecosystem_dep(:selecto_api, "selecto_api",
-      ref: "0f4c19e2ad29c3db02e41ab7bd339c65f478e020",
+      ref: "4cfe122e6bc67cab6889cca2b4b275373922ebb0",
       override: true
     )
   end
@@ -141,7 +141,7 @@ defmodule SelectoTest.MixProject do
     else
       {:selecto_mix,
        github: "seeken/selecto_mix",
-       ref: "8428c112b9712726bca41d76ed034f34c45cdbd7",
+       ref: "986c464a4d9caeb3ae0d85fba48879216401b14c",
        only: [:dev, :test]}
     end
   end
