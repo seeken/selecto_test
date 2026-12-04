@@ -130,7 +130,7 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_api_dep do
     ecosystem_dep(:selecto_api, "selecto_api",
-      ref: "5baee459112551811ca1225c5764ef6812b7eca1",
+      ref: "aebe53237105263c7494220ed4167e96eaed473a",
       override: true
     )
   end
