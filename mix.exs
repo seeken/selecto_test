@@ -93,7 +93,7 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_db_postgresql_dep do
     ecosystem_dep(:selecto_db_postgresql, "selecto_db_postgresql",
-      ref: "a73e213d2d378cb629f7f913948b5c2b491a2ad6",
+      ref: "88fdd223b8f73b5fa12419503c361593b5f246f0",
       override: true
     )
   end

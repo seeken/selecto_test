@@ -63,7 +63,7 @@
   "rewrite": {:hex, :rewrite, "1.3.1", "becde22c8d6edb7d032cc72fd412ba00584648f0709430cebb4e93ccc3e8ef1b", [:mix], [{:glob_ex, "~> 0.1", [hex: :glob_ex, repo: "hexpm", optional: false]}, {:sourceror, "~> 1.0", [hex: :sourceror, repo: "hexpm", optional: false]}, {:text_diff, "~> 0.1", [hex: :text_diff, repo: "hexpm", optional: false]}], "hexpm", "20b33e1161bcba0a30d842d983c08bfbb6baad83238399067364a5d2c5a206ae"},
   "selecto": {:git, "https://github.com/seeken/selecto.git", "8cf1891a33905d51e89776ccadef0ffb62253b22", [ref: "8cf1891a33905d51e89776ccadef0ffb62253b22"]},
   "selecto_api": {:git, "https://github.com/seeken/selecto_api.git", "39f9bcccb7c2e31142d45ffbf852625d485997b8", [ref: "39f9bcccb7c2e31142d45ffbf852625d485997b8"]},
-  "selecto_db_postgresql": {:git, "https://github.com/seeken/selecto_db_postgresql.git", "a73e213d2d378cb629f7f913948b5c2b491a2ad6", [ref: "a73e213d2d378cb629f7f913948b5c2b491a2ad6"]},
+  "selecto_db_postgresql": {:git, "https://github.com/seeken/selecto_db_postgresql.git", "88fdd223b8f73b5fa12419503c361593b5f246f0", [ref: "88fdd223b8f73b5fa12419503c361593b5f246f0"]},
   "selecto_mix": {:git, "https://github.com/seeken/selecto_mix.git", "986c464a4d9caeb3ae0d85fba48879216401b14c", [ref: "986c464a4d9caeb3ae0d85fba48879216401b14c"]},
   "selecto_views": {:git, "https://github.com/seeken/selecto_views.git", "2b3c0af65b0ed209d967904157077592f61bf3e7", [ref: "2b3c0af65b0ed209d967904157077592f61bf3e7"]},
   "sourceror": {:hex, :sourceror, "1.13.0", "96bec2d8e5b183979fb70bd4d461b69db47fdc90871da599fababe76f7dae493", [:mix], [], "hexpm", "d72dd66dd2b82cc8e818b54ba0ab2ef0314c83ffcf231b1ad2ade00fa2ee3375"},
