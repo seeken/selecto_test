@@ -273,8 +273,8 @@ defmodule SelectoRetargetSubselectSimpleTest do
       # Should have both subselects
       assert sql =~ "json_agg"
       assert sql =~ "count"
-      assert sql =~ "AS \"post_titles\""
-      assert sql =~ "AS \"post_count\""
+      assert sql =~ "AS post_titles"
+      assert sql =~ "AS post_count"
     end
   end
 

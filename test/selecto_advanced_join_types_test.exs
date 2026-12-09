@@ -35,8 +35,8 @@ defmodule SelectoAdvancedJoinTypesTest do
       assert sql =~ ~r/WITH RECURSIVE (__selecto_hierarchy_manager_tree_[0-9a-f]{10}) AS/
       [cte] = Regex.run(~r/__selecto_hierarchy_manager_tree_[0-9a-f]{10}/, sql)
 
-      assert sql =~ ~s(FROM employee c WHERE c."manager_id" IS NULL)
-      assert sql =~ ~s(JOIN #{cte} h ON c."manager_id" = h."employee_id")
+      assert sql =~ ~s(FROM employee c WHERE c.manager_id IS NULL)
+      assert sql =~ ~s(JOIN #{cte} h ON c.manager_id = h.employee_id)
 
       assert sql =~
                ~r/left join #{cte} manager_tree on manager_tree\.employee_id = selecto_root\.manager_id/i

@@ -22,7 +22,7 @@ defmodule DocsArrayOperationsExamplesTest do
 
       assert sql =~ ~r/array_agg/i
       assert sql =~ "title"
-      assert sql =~ ~s|AS "film_titles"|
+      assert sql =~ ~s|AS film_titles|
       assert sql =~ ~r/group by/i
       assert sql =~ "rating"
     end
@@ -41,7 +41,7 @@ defmodule DocsArrayOperationsExamplesTest do
       assert sql =~ ~r/array_agg/i
       assert sql =~ ~r/distinct/i
       assert sql =~ "rating"
-      assert sql =~ ~s|AS "unique_ratings"|
+      assert sql =~ ~s|AS unique_ratings|
       assert sql =~ ~r/group by/i
       assert sql =~ "release_year"
     end
@@ -64,7 +64,7 @@ defmodule DocsArrayOperationsExamplesTest do
       assert sql =~ ~r/order by/i
       assert sql =~ ~r/release_year.*DESC/i
       assert sql =~ ~r/title.*ASC/i
-      assert sql =~ ~s|AS "films_by_year"|
+      assert sql =~ ~s|AS films_by_year|
     end
 
     test "string_agg concatenation" do
@@ -76,7 +76,7 @@ defmodule DocsArrayOperationsExamplesTest do
         |> Selecto.array_select([
           {:string_agg, "title", delimiter: ", ", as: "film_list"},
           {:string_agg, "description",
-           delimiter: " | ", order_by: [{"actor.last_name", :asc}], as: "actor_names"}
+           delimiter: " | ", order_by: [{"title", :asc}], as: "actor_names"}
         ])
         |> Selecto.group_by(["category"])
 
@@ -86,9 +86,18 @@ defmodule DocsArrayOperationsExamplesTest do
       assert sql =~ "film_list"
       assert sql =~ "actor_names"
       # Match ORDER BY with quoted or unquoted identifiers
-      assert sql =~ ~r/order by.*actor.*last_name.*asc/i
+      assert sql =~ ~r/order by.*title.*asc/i
       assert ", " in params
       assert " | " in params
+
+      # array_select accepts only fields of the query: the film domain declares
+      # no actor join, so ordering by "actor.last_name" is refused at the call.
+      assert_raise ArgumentError, ~r/Join 'actor' not found/, fn ->
+        Selecto.array_select(selecto, [
+          {:string_agg, "description",
+           delimiter: " | ", order_by: [{"actor.last_name", :asc}], as: "actor_names"}
+        ])
+      end
     end
   end
 

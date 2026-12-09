@@ -59,7 +59,7 @@ defmodule SelectoCaseExpressionsMinimalTest do
         |> Selecto.gen_sql([])
 
       # Test SQL structure
-      assert String.contains?(sql, "CASE rating")
+      assert String.contains?(sql, "CASE selecto_root.rating")
       assert String.contains?(sql, "WHEN")
       assert String.contains?(sql, "THEN")
       assert String.contains?(sql, "ELSE")

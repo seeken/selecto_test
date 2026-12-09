@@ -529,7 +529,7 @@ defmodule SelectoMultiStepSubselectTest do
       {sql, _params} = Selecto.to_sql(query)
       assert sql =~ ~r/exists \(select 1 from inventory j_inventory inner join film j_film/i
       assert sql =~ ~r/inner join film_category j_film_categories/i
-      assert sql =~ ~r/sub_category."category_id" = j_film_categories."category_id"/i
+      assert sql =~ ~r/sub_category.category_id = j_film_categories.category_id/i
 
       expected =
         PagilaData.rows!("""

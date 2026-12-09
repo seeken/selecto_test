@@ -77,7 +77,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_array_operation(:array_agg, "title", as: "titles")
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_AGG("selecto_root"."title") AS "titles"|
+      assert sql == ~s|ARRAY_AGG(selecto_root.title) AS titles|
       assert params == []
     end
 
@@ -90,7 +90,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_AGG(DISTINCT "selecto_root"."rating") AS "unique_ratings"|
+      assert sql == ~s|ARRAY_AGG(DISTINCT selecto_root.rating) AS unique_ratings|
       assert params == []
     end
 
@@ -104,7 +104,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       {sql, params} = render(spec)
 
       assert sql ==
-               ~s|ARRAY_AGG("selecto_root"."title" ORDER BY "selecto_root"."year" DESC, "selecto_root"."title" ASC) AS "ordered_titles"|
+               ~s|ARRAY_AGG(selecto_root.title ORDER BY selecto_root."year" DESC, selecto_root.title ASC) AS ordered_titles|
 
       assert params == []
     end
@@ -118,7 +118,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|STRING_AGG("selecto_root"."name", $1) AS "names"|
+      assert sql == ~s|STRING_AGG(selecto_root."name", $1) AS "names"|
       assert params == [", "]
     end
 
@@ -126,7 +126,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_array_filter(:array_contains, "tags", ["new", "featured"])
       {sql, params} = render(spec)
 
-      assert sql == ~s|"selecto_root"."tags" @> $1|
+      assert sql == ~s|selecto_root.tags @> $1|
       assert params == [["new", "featured"]]
     end
 
@@ -136,7 +136,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|"selecto_root"."categories" && $1|
+      assert sql == ~s|selecto_root.categories && $1|
       assert params == [["tech", "science"]]
     end
 
@@ -150,7 +150,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|"selecto_root"."permissions" <@ $1|
+      assert sql == ~s|selecto_root.permissions <@ $1|
       assert params == [["read", "write", "admin"]]
     end
 
@@ -158,7 +158,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_array_size(:array_length, "items", 1, as: "count")
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_LENGTH("selecto_root"."items", 1) AS "count"|
+      assert sql == ~s|ARRAY_LENGTH(selecto_root.items, 1) AS count|
       assert params == []
     end
 
@@ -166,7 +166,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_array_size(:cardinality, "matrix", nil, as: "total")
       {sql, params} = render(spec)
 
-      assert sql == ~s|CARDINALITY("selecto_root"."matrix") AS "total"|
+      assert sql == ~s|CARDINALITY(selecto_root.matrix) AS total|
       assert params == []
     end
 
@@ -174,7 +174,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_unnest("features", as: "feature")
       {sql, params} = render(spec)
 
-      assert sql == ~s|UNNEST("selecto_root"."features") AS "feature"|
+      assert sql == ~s|UNNEST(selecto_root.features) AS feature|
       assert params == []
     end
 
@@ -182,7 +182,7 @@ defmodule SelectoArrayOperationsSimpleTest do
       spec = ArrayOperations.create_unnest("tags", as: "tag", with_ordinality: true)
       {sql, params} = render(spec)
 
-      assert sql == ~s|UNNEST("selecto_root"."tags") WITH ORDINALITY AS "tag"|
+      assert sql == ~s|UNNEST(selecto_root.tags) WITH ORDINALITY AS tag|
       assert params == []
     end
 
@@ -195,7 +195,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_APPEND("selecto_root"."tags", $1) AS "updated_tags"|
+      assert sql == ~s|ARRAY_APPEND(selecto_root.tags, $1) AS updated_tags|
       assert params == ["new-tag"]
     end
 
@@ -208,7 +208,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_REMOVE("selecto_root"."tags", $1) AS "cleaned_tags"|
+      assert sql == ~s|ARRAY_REMOVE(selecto_root.tags, $1) AS cleaned_tags|
       assert params == ["deprecated"]
     end
 
@@ -221,7 +221,7 @@ defmodule SelectoArrayOperationsSimpleTest do
 
       {sql, params} = render(spec)
 
-      assert sql == ~s|ARRAY_TO_STRING("selecto_root"."tags", $1) AS "tag_string"|
+      assert sql == ~s|ARRAY_TO_STRING(selecto_root.tags, $1) AS tag_string|
       assert params == [", "]
     end
   end

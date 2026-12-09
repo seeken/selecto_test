@@ -218,7 +218,7 @@ defmodule SelectoRetargetSubselectCombinedTest do
       assert sql =~ ~r/from actor selecto_root/i
 
       assert sql =~
-               ~r/from film_actor sub_film_actors where sub_film_actors\."actor_id" = selecto_root\."actor_id"/i
+               ~r/from film_actor sub_film_actors where sub_film_actors\.actor_id = selecto_root\.actor_id/i
 
       assert sql =~ ~r/selecto_root\.actor_id in \(\s*select actor\.actor_id\s+from film/i
       assert params == ["ACADEMY DINOSAUR"]
