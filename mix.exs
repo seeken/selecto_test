@@ -93,7 +93,7 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_db_postgresql_dep do
     ecosystem_dep(:selecto_db_postgresql, "selecto_db_postgresql",
-      ref: "0a6986d9193c47cc6f6d4d2c347fa1c53a88dd42",
+      ref: "d85cde8b2dc749b3f76ad0fda275db54d5041474",
       override: true
     )
   end
@@ -123,14 +123,14 @@ defmodule SelectoTest.MixProject do
 
   defp selecto_views_dep do
     ecosystem_dep(:selecto_views, "selecto_views",
-      ref: "3cdd27800eb7890d5c7529d08d28b69b5cec12c2",
+      ref: "82f0e234d075ccbfa9f1e3f3df3510a182a8eb4f",
       override: true
     )
   end
 
   defp selecto_api_dep do
     ecosystem_dep(:selecto_api, "selecto_api",
-      ref: "22d2d71db0861a1efe4e21838d642079ea6038fb",
+      ref: "c57fb63e983187b20e40d6f4475f030ca19399d6",
       override: true
     )
   end
